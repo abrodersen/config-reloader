@@ -1,0 +1,19 @@
+[package]
+name = "config-reloader"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+notify = "8.0"
+clap = { version = "4", features = ["derive", "env"] }
+signal-hook = "0.3"
+libc = "0.2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"

@@ -1,0 +1,28 @@
+# .woodpecker/build.yml
+
+variables:
+  - &build_image 'docker.io/library/rust:1.89-slim'
+  - &default_build
+    - event: pull_request
+      branch: feature/*
+    - event: push
+      branch: main
+
+steps:
+  - name: build
+    image: *build_image
+    when: *default_build
+    commands:
+      - cargo build --release
+
+  - name: test
+    image: *build_image
+    when: *default_build
+    commands:
+      - cargo test --release
+
+  - name: build-image
+    image: docker.io/woodpeckerci/plugin-docker-buildx
+    when: *default_build
+    settings:
+      dry_run: true

@@ -1,0 +1,37 @@
+# .woodpecker/release.yml
+
+steps:
+  - name: generate-tags
+    image: ghcr.io/dvjn/woodpecker-docker-tags-plugin
+    when:
+      - event: tag
+        ref: refs/tags/v*
+    settings:
+      tags_file: .tags
+      tags: |
+        semver --format {{version}}
+
+  - name: build-image
+    image: docker.io/woodpeckerci/plugin-docker-buildx
+    when:
+      - event: tag
+        ref: refs/tags/v*
+    depends_on: [generate-tags]
+    settings:
+      repo: config-reloader
+      tags: latest
+      tags_file: .tags
+
+  - name: publish-image
+    image: docker.io/woodpeckerci/plugin-docker-buildx
+    when:
+      - event: tag
+        ref: refs/tags/v*
+    depends_on: [generate-tags]
+    settings:
+      registry: https://index.docker.io/v2/
+      repo: ${CI_REPO}
+      username: { from_secret: docker_username }
+      password: { from_secret: docker_password }
+      tags: latest
+      tags_file: .tags
