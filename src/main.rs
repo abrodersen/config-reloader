@@ -1,3 +1,6 @@
+// Copyright (c) 2024 Aaron Brodersen. All rights reserved.
+// Licensed under the MIT license. See LICENSE file for details.
+
 use anyhow::{Context, Result};
 use clap::Parser;
 use notify::{Config, Event, RecommendedWatcher, RecursiveMode, Watcher};

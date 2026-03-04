@@ -1,3 +1,6 @@
+# Copyright (c) 2024 Aaron Brodersen. All rights reserved.
+# Licensed under the MIT license. See LICENSE file for details.
+
 [package]
 name = "config-reloader"
 version = "0.1.0"

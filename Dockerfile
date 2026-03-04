@@ -1,3 +1,6 @@
+# Copyright (c) 2024 Aaron Brodersen. All rights reserved.
+# Licensed under the MIT license. See LICENSE file for details.
+
 # Stage 1: Build the Rust binary
 FROM docker.io/library/rust:1.89-trixie AS builder
 

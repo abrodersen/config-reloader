@@ -1,3 +1,6 @@
+# Copyright (c) 2024 Aaron Brodersen. All rights reserved.
+# Licensed under the MIT license. See LICENSE file for details.
+
 default_install_hook_types = ["pre-commit", "commit-msg"]
 
 [[repos]]
@@ -29,6 +32,15 @@ hooks = [
     language = "rust",
     types = ["rust"],
     pass_filenames = false,
+  },
+  {
+    id = "licensure",
+    name = "licensure",
+    description = "Check for license headers in source files.",
+    entry = "licensure --check",
+    language = "system",
+    types = ["rust", "toml", "shell"],
+    pass_filenames = true,
   },
 ]
 
