@@ -8,7 +8,8 @@ excludes:
   - README\.md
   - \.dockerignore
   - \.gitignore
-  - agents\.md
+  - AGENTS\.md
+  - prek.toml
 
 licenses:
   - files: any
@@ -37,14 +38,7 @@ comments:
       comment_char: "#"
       trailing_lines: 1
   - columns: 80
-    extension: dockerfile
-    commenter:
-      type: line
-      comment_char: "#"
-      trailing_lines: 1
-  - columns: 80
-    files:
-      - "^Dockerfile$"
+    extension: any
     commenter:
       type: line
       comment_char: "#"
